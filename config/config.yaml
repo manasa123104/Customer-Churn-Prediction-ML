@@ -1,0 +1,125 @@
+# Customer Churn Prediction Configuration
+
+# Data Settings
+data:
+  train_path: "data/train.csv"
+  test_path: "data/test.csv"
+  target_column: "Churn"  # Target variable name
+  customer_id_column: "customerID"  # Customer identifier
+  
+# Feature Engineering
+features:
+  categorical_features:
+    - "gender"
+    - "Partner"
+    - "Dependents"
+    - "PhoneService"
+    - "MultipleLines"
+    - "InternetService"
+    - "OnlineSecurity"
+    - "OnlineBackup"
+    - "DeviceProtection"
+    - "TechSupport"
+    - "StreamingTV"
+    - "StreamingMovies"
+    - "Contract"
+    - "PaperlessBilling"
+    - "PaymentMethod"
+  
+  numerical_features:
+    - "tenure"
+    - "MonthlyCharges"
+    - "TotalCharges"
+  
+  # Feature engineering options
+  create_tenure_groups: true
+  create_charge_ratios: true
+  create_engagement_score: true
+  
+# Preprocessing
+preprocessing:
+  handle_missing: "median"  # mean, median, mode, drop
+  encoding_method: "onehot"  # onehot, label, target
+  scaling_method: "standard"  # standard, minmax, robust
+  handle_imbalance: "smote"  # smote, undersample, class_weight, none
+  
+# Model Settings
+models:
+  train_test_split: 0.8
+  validation_split: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+  # Logistic Regression
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    penalty: "l2"
+    
+  # Random Forest
+  random_forest:
+    n_estimators: 100
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+    class_weight: "balanced"
+    
+  # XGBoost
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    scale_pos_weight: 1
+    
+  # LightGBM
+  lightgbm:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    num_leaves: 31
+    class_weight: "balanced"
+    
+  # SVM
+  svm:
+    C: 1.0
+    kernel: "rbf"
+    gamma: "scale"
+    class_weight: "balanced"
+    
+  # Neural Network
+  neural_network:
+    hidden_layers: [64, 32]
+    dropout: 0.3
+    activation: "relu"
+    epochs: 50
+    batch_size: 32
+    class_weight: "balanced"
+  
+# Evaluation
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+    - "pr_auc"
+  
+  # Business metrics
+  cost_per_customer: 100  # Cost to retain a customer
+  revenue_per_customer: 500  # Revenue per customer per month
+  retention_success_rate: 0.3  # 30% success rate in retention campaigns
+  
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  results_dir: "results"
+  logs_dir: "logs"
+  
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
